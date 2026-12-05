@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Pulse</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="shell mast"><span class="mark" aria-hidden="true">∿</span><strong>Service Pulse</strong><span class="mast-label">Operations</span></div></header>
+  <main class="shell">
+    <div class="intro"><h1>Service overview</h1><p id="period"></p></div>
+    <form id="filters" aria-label="Filter usage">
+      <label>Service<select name="service"><option value="">All services</option></select></label>
+      <label>From<input name="start" type="date" required></label>
+      <label>Through<input name="end" type="date" required></label>
+      <label>Search<input name="q" type="search" placeholder="Service or region"></label>
+      <button type="submit">Apply filters</button>
+      <button type="button" id="reset" class="secondary">Reset</button>
+    </form>
+    <p id="status" role="status">Loading service data…</p>
+    <div id="results" hidden>
+      <aside id="alert" hidden aria-label="Investigation priority"></aside>
+      <section class="cards" aria-label="Usage metrics">
+        <article><h2>Requests</h2><strong id="requests"></strong><p>Across matching records</p></article>
+        <article><h2>Error rate</h2><strong id="rate"></strong><p id="errors"></p></article>
+        <article><h2>Recorded cost</h2><strong id="cost"></strong><p id="cost-note"></p></article>
+      </section>
+      <section class="breakdown" aria-labelledby="breakdown">
+        <div class="section-head"><h2 id="breakdown">Service breakdown</h2><p>Ordered by failed requests</p></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Service breakdown table">
+          <table>
+            <thead><tr><th scope="col">Service</th><th scope="col">Requests</th><th scope="col">Failures</th><th scope="col">Error rate</th><th scope="col">7-day change</th><th scope="col">Peak daily p95</th><th scope="col">Recorded cost</th></tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+        <p class="note">Change compares the last 7 days through the selected end date with the preceding 7 days. Both weeks need daily data. Peak daily p95 is the highest reported daily value.</p>
+      </section>
+      <details><summary>Dataset quality</summary><p id="quality"></p></details>
+    </div>
+  </main>
+</body>
+</html>
